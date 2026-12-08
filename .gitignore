@@ -21,3 +21,11 @@ cabal.project.local
 cabal.project.local~
 .HTF/
 .ghc.environment.*
+
+# ignore evrything
+*
+
+# keep these
+!.gitignore
+!README.md
+!assignment8.hs
