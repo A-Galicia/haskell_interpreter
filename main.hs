@@ -13,10 +13,10 @@ import Assignment8
   )
 
 env :: Env
-env = [(Bind "sym" (NumV 1.0)), (Bind "<=" (PrimV "<="))]
+env = [(Bind "sym" (NumV 1.0))]
 
-testAdd :: Test
-testAdd = TestCase (assertEqual "for 2 + 3," (5 :: Int) (2 + 3))
+-- testAdd :: Test
+-- testAdd = TestCase (assertEqual "for 2 + 3," (5 :: Int) (2 + 3))
 
 test1 = TestCase (assertEqual "NumC:" (interp (NumC 4.0) topEnv) (NumV 4.0))
 test2 = TestCase (assertEqual "StrC:" (interp (StrC "hello") topEnv) (StrV "hello"))
@@ -33,10 +33,17 @@ test5 = TestCase (assertEqual "IfC (cond is false):"
 		(NumV 0.0))
 test6 = TestCase (assertEqual "LamC:"
 	(interp (LamC [(IdC "x"), (IdC "y")] (NumC 4.0)) topEnv)
-	(CloV [(IdC "x") (IdC "y")] (NumC 4.0) topEnv))
+	(CloV [(IdC "x"), (IdC "y")] (NumC 4.0) topEnv))
 
 tests :: Test
-tests = TestList [TestLabel "testAdd" testAdd]
+tests = TestList [
+	TestLabel "test1" test1, 
+	TestLabel "test2" test2,
+	TestLabel "test3" test3,
+	TestLabel "test4" test4,
+	TestLabel "test5" test5,
+	TestLabel "test6" test6
+	]
 
 main :: IO ()
 main = do
