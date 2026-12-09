@@ -29,3 +29,4 @@ cabal.project.local~
 !.gitignore
 !README.md
 !assignment8.hs
+!tests.hs
