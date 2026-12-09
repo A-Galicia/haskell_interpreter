@@ -5,7 +5,8 @@ module Assignment8
         Binding(..),
         Env,
         lookupId,
-        interp
+        interp,
+        topEnv
         ) where
 {- 
 

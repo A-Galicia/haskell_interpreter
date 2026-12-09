@@ -8,7 +8,8 @@ import Assignment8
     Binding(..),
     Env,
     lookupId,
-    interp
+    interp,
+    topEnv
   )
 
 env :: Env
@@ -17,13 +18,13 @@ env = [(Bind "sym" (NumV 1.0)), (Bind "<=" (PrimV "<="))]
 testAdd :: Test
 testAdd = TestCase (assertEqual "for 2 + 3," (5 :: Int) (2 + 3))
 
-test1 = TestCase (assertEqual "NumC:" (interp (NumC 4.0) env) (NumV 4.0))
-test2 = TestCase (assertEqual "StrC:" (interp (StrC "hello") env) (StrV "hello"))
+test1 = TestCase (assertEqual "NumC:" (interp (NumC 4.0) topEnv) (NumV 4.0))
+test2 = TestCase (assertEqual "StrC:" (interp (StrC "hello") topEnv) (StrV "hello"))
 test3 = TestCase (assertEqual "IdC:" (interp (IdC "sym") env) (NumV 1.0))
 test4 = TestCase (assertEqual "IfC (cond is true):" 
 	(interp (IfC 
 		(AppC (IdC "<=") [(NumC 4.0), (NumC 8.0)])
-		(NumC 1.0) (NumC 0.0)) env)
+		(NumC 1.0) (NumC 0.0)) topEnv)
 		(NumV 1.0))
 test5 = TestCase (assertEqual "IfC (cond is false):" 
 	(interp (IfC 
