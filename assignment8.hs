@@ -69,11 +69,16 @@ interp expr env = case expr of
             in case funVal of
                 CloV params body cenv
                     | length params == length argVals ->
-                        interp body (zipWith Bind params argVals ++ cenv)
+                        interp body (zipWith binder params argVals ++ cenv)
                     | otherwise -> error "DRMG: wrong number of arguments"
                 PrimV name -> applyPrim name argVals
                 _ -> error "DRMG: cannot apply a non-function"
 
+-- Bind params and values by taking the string out of the IdC
+binder :: ExprC -> Value -> Binding
+binder param val = case param of
+        IdC id -> Bind id val
+        _ -> error "DRMG: Not a bindable parameter"
 
 {-
 
