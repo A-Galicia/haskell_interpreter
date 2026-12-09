@@ -1,2 +1,6 @@
 # haskell_interpreter
-CSC 3300 assignment 8
+CSC 3300 Assignment 8  
+
+Frameworks to install:  
+HUnit  
+Hspec-Expectations  

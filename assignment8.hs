@@ -6,6 +6,7 @@ module Assignment8
         Env,
         lookupId,
         interp,
+        paramName,
         topEnv
         ) where
 {- 

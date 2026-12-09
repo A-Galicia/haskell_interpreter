@@ -29,13 +29,6 @@ cabal.project.local~
 !.gitignore
 !README.md
 !assignment8.hs
-<<<<<<< HEAD
 !tests.hs
 !main.hs
-=======
-<<<<<<< HEAD
-!tests.hs
-=======
 !hie.yaml
->>>>>>> 6f9d5c7 (add config file)
->>>>>>> 418245f (add config file)
