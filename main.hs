@@ -47,6 +47,15 @@ test7 = TestCase
         (NumV 1.8))
 test8 = TestCase $ 
     evaluate (interp (AppC (NumC 5.0) [(NumC 2.5)]) topEnv) `shouldThrow` errorCall "DRMG: cannot apply a non-function"
+test9 = TestCase $ 
+    evaluate (interp (AppC (LamC [(IdC "x"), (IdC "y")] (AppC (IdC "+") [(IdC "x"), (IdC "y")])) [(NumC (-2.0))]) topEnv) 
+    `shouldThrow` errorCall "DRMG: wrong number of arguments"
+test10 = TestCase $ 
+    evaluate (interp (IfC (StrC "cond") (NumC 1.0) (NumC 0.0)) topEnv)
+    `shouldThrow` errorCall "DRMG: if test must be a boolean"
+-- test11 = TestCase $ 
+    -- evaluate ()
+    -- `shouldThrow` errorCall "DRMG: function parameter must be an identifier"
 
 
 tests :: Test
@@ -58,7 +67,9 @@ tests = TestList [
     TestLabel "test5" test5,
     TestLabel "test6" test6,
     TestLabel "test7" test7,
-    TestLabel "test8" test8
+    TestLabel "test8" test8,
+    TestLabel "test9" test9,
+    TestLabel "test10" test10
     ]
 
 main :: IO ()
