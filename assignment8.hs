@@ -38,13 +38,7 @@ type Env = [Binding] -- list of bindings
 
 lookupId :: String -> Env -> Value
 lookupId id [] = error "id: unbound variable"
-lookupId id env = case binding of
-    Bind name val -> if name == id then val else lookupId id next
-    where
-        binding :: Binding
-        next :: Env
-        binding = head env
-        next = tail env
+lookupId id (Bind name val : next) = if name == id then val else lookupId id next
 
 interpIf :: Value -> ExprC -> ExprC -> Env -> Value
 interpIf cond tru fals env = case cond of
