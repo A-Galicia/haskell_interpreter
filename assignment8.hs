@@ -6,6 +6,7 @@ module Assignment8
         Env,
         lookupId,
         interp,
+        paramName,
         topEnv
         ) where
 {- 
@@ -78,7 +79,6 @@ interp expr env = case expr of
                     | otherwise -> error "DRMG: wrong number of arguments"
                 PrimV name -> applyPrim name argVals
                 _ -> error "DRMG: cannot apply a non-function"
-
 
 {-
 
