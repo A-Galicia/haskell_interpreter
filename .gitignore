@@ -30,3 +30,4 @@ cabal.project.local~
 !README.md
 !assignment8.hs
 !tests.hs
+!main.hs
