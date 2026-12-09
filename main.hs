@@ -57,6 +57,27 @@ test10 = TestCase $
     -- evaluate ()
     -- `shouldThrow` errorCall "DRMG: function parameter must be an identifier"
 
+test0 = TestCase (assertEqual "recursive pow:"
+  (interp
+    (AppC
+      (LamC [IdC "pow"]
+        (AppC (IdC "pow")
+          [ IdC "pow", (NumC 5.0), (NumC 2.0)]))
+      [LamC [IdC "self", IdC "base", IdC "exp"]
+        (IfC
+          (AppC (IdC "<=")
+            [IdC "exp", NumC 0.0])
+          (NumC 1.0)
+          (AppC (IdC "*")
+            [ IdC "base"
+            , AppC (IdC "self")
+                [ IdC "self", IdC "base", AppC (IdC "-")
+                    [IdC "exp", NumC 1.0]
+                ]
+            ]))
+        ])
+    topEnv)
+    (NumV 25.0))
 
 tests :: Test
 tests = TestList [
@@ -69,7 +90,8 @@ tests = TestList [
     TestLabel "test7" test7,
     TestLabel "test8" test8,
     TestLabel "test9" test9,
-    TestLabel "test10" test10
+    TestLabel "test10" test10,
+    TestLabel "test0" test0
     ]
 
 main :: IO ()
