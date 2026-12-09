@@ -56,6 +56,11 @@ interpIf cond tru fals env = case cond of
     BoolV False -> interp fals env
     _ -> error "DRMG: if test must be a boolean"
 
+-- extracts string from IdC
+paramName :: ExprC -> String
+paramName (IdC name) = name
+paramName _ = error "DRMG: function parameter must be an identifier"
+
 interp :: ExprC -> Env -> Value
 interp expr env = case expr of
         NumC n -> NumV n
@@ -69,7 +74,7 @@ interp expr env = case expr of
             in case funVal of
                 CloV params body cenv
                     | length params == length argVals ->
-                        interp body (zipWith Bind params argVals ++ cenv)
+                        interp body (zipWith Bind (map paramName params) argVals ++ cenv)
                     | otherwise -> error "DRMG: wrong number of arguments"
                 PrimV name -> applyPrim name argVals
                 _ -> error "DRMG: cannot apply a non-function"
