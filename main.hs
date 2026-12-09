@@ -22,20 +22,20 @@ test2 = TestCase (assertEqual "StrC:" (interp (StrC "hello") env) (StrV "hello")
 test3 = TestCase (assertEqual "IdC:" (interp (IdC "sym") env) (NumV 1.0))
 test4 = TestCase (assertEqual "IfC (cond is true):" 
 	(interp (IfC 
-		(AppC (IdC "<=") [(NumC 4.0) (NumC 8.0)])
+		(AppC (IdC "<=") [(NumC 4.0), (NumC 8.0)])
 		(NumC 1.0) (NumC 0.0)) env)
 		(NumV 1.0))
 test5 = TestCase (assertEqual "IfC (cond is false):" 
 	(interp (IfC 
-		(AppC (IdC "<=") [(NumC 4.0) (NumC 2.0)])
+		(AppC (IdC "<=") [(NumC 4.0), (NumC 2.0)])
 		(NumC 1.0) (NumC 0.0)) env)
 		(NumV 0.0))
 test6 = TestCase (assertEqual "LamC:"
-	(interp (LamC [(IdC "x") (IdC "y")] (NumC 4.0)) env)
-	(ClosV [(IdC "x") (IdC "y")] (NumC 4.0) env))
+	(interp (LamC [(IdC "x"), (IdC "y")] (NumC 4.0)) env)
+	(CloV [(IdC "x"), (IdC "y")] (NumC 4.0) env))
 
 tests :: Test
-tests = TestList [TestLabel "testAdd" testAdd]
+tests = TestList [testAdd, test1, test2, test3, test4, test5, test6]
 
 main :: IO ()
 main = do
