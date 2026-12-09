@@ -1,3 +1,12 @@
+module Assignment8 
+    (
+        ExprC(..),
+        Value(..),
+        Binding(..),
+        Env,
+        lookupId,
+        interp
+        ) where
 {- 
 
     Data definitions
@@ -54,12 +63,3 @@ interp expr env = case expr of
         IfC cond tru fals -> interpIf (interp cond env) tru fals env
         LamC params body -> NumV 0
         AppC fun params -> NumV 0
-
-{- 
-
-    Test Cases
-
- -}
-
-main = do
-    putStrLn "testing..."

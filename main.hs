@@ -1,9 +1,18 @@
 module Main where
 import Test.HUnit
 import qualified System.Exit as Exit
+import Assignment8
+  (
+    ExprC(..),
+    Value(..),
+    Binding(..),
+    Env,
+    lookupId,
+    interp
+  )
 
 env :: Env
-env = [(Binding "sym" (NumV 1.0)) (Binding "<=" (PrimV "<="))]
+env = [(Bind "sym" (NumV 1.0)), (Bind "<=" (PrimV "<="))]
 
 testAdd :: Test
 testAdd = TestCase (assertEqual "for 2 + 3," (5 :: Int) (2 + 3))
@@ -12,8 +21,8 @@ test1 = TestCase (assertEqual "NumC:" (interp (NumC 4.0) env) (NumV 4.0))
 test2 = TestCase (assertEqual "StrC:" (interp (StrC "hello") env) (StrV "hello"))
 test3 = TestCase (assertEqual "IdC:" (interp (IdC "sym") env) (NumV 1.0))
 test4 = TestCase (assertEqual "IfC:" (interp (IfC 
-	(AppC (IdC "<=") [(NumC 4.0) (NumC 8.0)])
-	(NumC 1.0) (NumC 0.0)) env) (NumV 1.0))
+  (AppC (IdC "<=") [(NumC 4.0), (NumC 8.0)])
+  (NumC 1.0) (NumC 0.0)) env) (NumV 1.0))
 
 tests :: Test
 tests = TestList [TestLabel "testAdd" testAdd]
