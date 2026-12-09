@@ -19,7 +19,7 @@ data ExprC
     | StrC String
     | IdC String
     | IfC ExprC ExprC ExprC
-    | LamC [String] ExprC
+    | LamC [ExprC] ExprC
     | AppC ExprC [ExprC]
     deriving (Show, Eq)
 
@@ -29,7 +29,7 @@ data Value
     | StrV String
     | BoolV Bool
     | PrimV String
-    | CloV [String] ExprC Env
+    | CloV [ExprC] ExprC Env
     deriving (Show, Eq)
 
 -- environment definitions
